@@ -11,6 +11,10 @@ if [ ! -d "$DIR/.git" ]; then
   git clone "$URL" "$DIR"
   cd "$DIR"
   npm run install-mm
+  echo "MagicMirror installed. Starting its user service if it is enabled..."
+  if systemctl --user is-enabled --quiet magicmirror.service 2>/dev/null; then
+    systemctl --user restart magicmirror.service
+  fi
   exit 0
 fi
 
@@ -35,6 +39,13 @@ if [ "$stash_created" -eq 1 ]; then
     echo "Your saved changes are still in git stash. Do not run git stash drop."
     exit 1
   fi
+fi
+
+echo "Restarting MagicMirror user service if it is running..."
+if systemctl --user is-active --quiet magicmirror.service 2>/dev/null; then
+  systemctl --user restart magicmirror.service
+else
+  echo "magicmirror.service is not running; leaving it stopped."
 fi
 
 echo "MagicMirror update complete."
