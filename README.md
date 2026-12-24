@@ -28,4 +28,14 @@ chmod +x install.sh update.sh scripts/*.sh
 
 The updater uses TouchKio's official update installer, preserves local MagicMirror changes while pulling updates, and installs Linux Voice Assistant dependencies inside its existing `.venv`.
 
-ClockOS does not automatically restart MagicMirror or Linux Voice Assistant services.
+## User systemd services
+
+The `services/` directory contains the user service units for:
+
+- `magicmirror.service`
+- `nabu.service` (Linux Voice Assistant)
+- `touchkio.service`
+
+After updating, ClockOS restarts MagicMirror and Linux Voice Assistant if their user services are already running. TouchKio's official updater handles restarting its service.
+
+Run ClockOS as the `pi` user, not with `sudo`, so it can access that user's systemd manager.
