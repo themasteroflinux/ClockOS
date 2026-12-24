@@ -1,0 +1,9 @@
+git
+wget
+curl
+ca-certificates
+build-essential
+python3-venv
+python3-dev
+libmpv-dev
+libasound2-dev
