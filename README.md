@@ -1,2 +1,31 @@
 # ClockOS
-The ClockOS Github for updates and configs
+
+ClockOS installs and updates the software running on the Raspberry Pi.
+
+## Managed projects
+
+- [TouchKio](https://github.com/leukipp/touchkio)
+- [MagicMirror](https://github.com/MagicMirrorOrg/MagicMirror)
+- [Linux Voice Assistant](https://github.com/OHF-Voice/linux-voice-assistant)
+
+## Install
+
+```bash
+git clone https://github.com/themasteroflinux/ClockOS.git
+cd ClockOS
+chmod +x install.sh update.sh scripts/*.sh
+./install.sh
+```
+
+## Update
+
+```bash
+cd ~/ClockOS
+git pull --ff-only
+chmod +x install.sh update.sh scripts/*.sh
+./update.sh
+```
+
+The updater uses TouchKio's official update installer, preserves local MagicMirror changes while pulling updates, and installs Linux Voice Assistant dependencies inside its existing `.venv`.
+
+ClockOS does not automatically restart MagicMirror or Linux Voice Assistant services.
