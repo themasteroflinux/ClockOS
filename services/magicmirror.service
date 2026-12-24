@@ -1,0 +1,14 @@
+[Unit]
+Description=MagicMirror2 Server
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/pi/MagicMirror
+Environment="PATH=/home/pi/.nvm/versions/node/v26.15.0/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+ExecStart=/home/pi/.nvm/versions/node/v26.15.0/bin/node --run server
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
